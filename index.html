@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tripthaio - แพลตฟอร์มวางแผนทริปท่องเที่ยวในประเทศไทย</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo">✈️ Tripthaio</div>
+            <nav class="nav-menu">
+                <a href="#home" class="nav-link">หน้าหลัก</a>
+                <a href="#planner" class="nav-link">วางแผนทริป</a>
+                <a href="#about" class="nav-link">เกี่ยวกับ Tripthaio</a>
+            </nav>
+            <div class="nav-right">
+                <div class="lang-badge">TH</div>
+            </div>
+        </div>
+    </header>
+    <main class="main-container">
+        <section id="home" class="popular-section">
+            <div class="popular-header">
+                <h2>สถานที่ท่องเที่ยวยอดนิยมจากแต่ละภาค</h2>
+                <p>กดดูรายละเอียดทริปยอดนิยมที่ชาว Tripthaio แนะนำมากที่สุดในแต่ละภาค แล้วไปต่อยอดแผนของคุณได้ทันที</p>
+            </div>
+            <div id="popularHighlights" class="popular-cards">
+            </div>
+        </section>
+
+        <section id="planner" class="hero-section">
+            <div class="hero-card">
+                <h1 class="hero-title">วางแผนทริป – วางแผนทริปประเทศไทยของคุณ</h1>
+                <p class="hero-description">
+                    เลือกภาค เลือกจังหวัด ดูงบประมาณและบรรยากาศทริป พร้อมดูแผนที่จาก Google Maps ได้ในที่เดียว
+                </p>
+                <div class="steps-container">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <p class="step-text">เลือกภาคและจังหวัดในประเทศไทย</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <p class="step-text">เพิ่มสถานที่ที่ต้องการเยี่ยมชม</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <p class="step-text">ดูงบประมาณคร่าว ๆ ต่อทริป</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <p class="step-text">ดูแผนที่และบันทึกทริปของคุณ (จำลอง)</p>
+                    </div>
+                </div>
+                <button class="btn-primary" id="startPlanningBtn">เริ่มวางแผนทริป</button>
+            </div>
+        </section>
+        <div class="content-layout">
+            <aside class="filter-panel">
+                <h2 class="filter-title">ตัวกรอง</h2>
+                
+                <div class="filter-group">
+                    <label for="regionFilter" class="filter-label">ภาคในประเทศไทย</label>
+                    <select id="regionFilter" class="filter-select">
+                        <option value="all">ทุกภาค</option>
+                        <option value="north">ภาคเหนือ</option>
+                        <option value="central">ภาคกลาง</option>
+                        <option value="northeast">ภาคตะวันออกเฉียงเหนือ</option>
+                        <option value="south">ภาคใต้</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="budgetFilter" class="filter-label">งบประมาณต่อทริป</label>
+                    <select id="budgetFilter" class="filter-select">
+                        <option value="all">ทุกช่วงงบ</option>
+                        <option value="low">ต่ำกว่า 2,500 บาท</option>
+                        <option value="medium">2,500 – 4,000 บาท</option>
+                        <option value="high">มากกว่า 4,000 บาท</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">สไตล์การท่องเที่ยว</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="style-checkbox" value="ธรรมชาติ">
+                            <span>ธรรมชาติ</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="style-checkbox" value="ทะเล">
+                            <span>ทะเล</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="style-checkbox" value="เมือง / วัฒนธรรม">
+                            <span>เมือง / วัฒนธรรม</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="style-checkbox" value="คาเฟ่ / ชิลล์">
+                            <span>คาเฟ่ / ชิลล์</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" class="style-checkbox" value="ผจญภัยเบา ๆ">
+                            <span>ผจญภัยเบา ๆ</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button class="btn-reset" id="resetFiltersBtn">ล้างตัวกรอง</button>
+            </aside>
+
+            <!-- Center Main Content -->
+            <section class="main-content">
+                <h2 class="section-title">แพ็กเกจทริปแนะนำตามภาคในประเทศไทย</h2>
+                
+                <!-- Filter Tabs -->
+                <div class="filter-tabs">
+                    <button class="tab-btn active" data-region="all">ทั้งหมด</button>
+                    <button class="tab-btn" data-region="north">ภาคเหนือ</button>
+                    <button class="tab-btn" data-region="central">ภาคกลาง</button>
+                    <button class="tab-btn" data-region="northeast">อีสาน</button>
+                    <button class="tab-btn" data-region="south">ภาคใต้</button>
+                </div>
+                <div id="tripsContainer" class="trips-container">
+                </div>
+                <div id="noResultsMessage" class="no-results" style="display: none;">
+                    ไม่พบทริปที่ตรงกับเงื่อนไข กรุณาลองเปลี่ยนตัวกรองใหม่
+                </div>
+
+            </section>
+            <aside class="side-panel">
+                <h2 class="side-panel-title">ไอเดียทริปด่วน</h2>
+                <div class="quick-ideas">
+                    <button class="quick-idea-btn" data-filter="ayutthaya">2 วัน 1 คืนเที่ยวอยุธยา</button>
+                    <button class="quick-idea-btn" data-filter="chiangmai">3 วัน 2 คืนเชียงใหม่ชิลล์ ๆ</button>
+                    <button class="quick-idea-btn" data-filter="krabi">หลบร้อนเล่นน้ำทะเลกระบี่</button>
+                    <button class="quick-idea-btn" data-filter="phuket">ภูเก็ต 3 วัน 2 คืน</button>
+                    <button class="quick-idea-btn" data-filter="ubon">อุบลราชธานี ล่าแสงแรก</button>
+                </div>
+            </aside>
+        </div>
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <div class="about-card">
+                <h2>เกี่ยวกับ Tripthaio</h2>
+                <p>Tripthaio เกิดจากกลุ่มนักศึกษามหาวิทยาลัยศรีปทุมที่ชอบออกเดินทางท่องเที่ยว แต่ทุกครั้งก่อนจะไปไหนทีหนึ่งก็มักจะมีคำถามเดิม ๆ ว่า “จะไปเที่ยวที่ไหนดี?” และ “ต้องเตรียมงบอย่างน้อยเท่าไหร่?”</p>
+                <p>เราเลยอยากทำเว็บที่ช่วยให้การวางแผนทริปเที่ยวในประเทศไทยง่ายขึ้น โดยรวบรวมสถานที่ท่องเที่ยวที่น่าสนใจในแต่ละภาค พร้อมข้อมูลบรรยากาศ จุดเด่นของทริป งบประมาณคร่าว ๆ ต่อคน และแผนที่จาก Google Maps เพื่อให้ทั้งนักศึกษาและคนทำงานที่มีเวลาจำกัด สามารถเลือกทริปที่เหมาะกับตัวเองได้ในไม่กี่คลิก</p>
+                <p>Tripthaio จึงเป็นเหมือนเพื่อนร่วมทริป ที่ช่วยแนะนำไอเดียการเดินทางให้คนที่ “อยากเที่ยวแต่ยังไม่มีแพลน” ได้เริ่มออกไปสำรวจประเทศไทยมากขึ้น</p>
+                <h3>ผู้จัดทำ</h3>
+                <ul class="about-team">
+                    <li>68111744 นายธนพัฒน์ เชยโชติ</li>
+                    <li>68114934 นางสาวพัชรินทร์ ทรรศนีย์วาณิช</li>
+                    <li>68115542 นายอภิสิทธิ์ จินดาวรรณ์</li>
+                    <li>68115984 นายศิวดลย์ ภัทราสิริศิวะ</li>
+                    <li>68111857 นางสาวกรพัชรา นำเจริญ</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>Tripthaio – แพลตฟอร์มวางแผนทริปท่องเที่ยวในประเทศไทย</p>
+        </div>
+    </footer>
+
+    <section id="tripDetailView" class="trip-detail">
+        <div class="detail-card">
+            <button id="closeDetailBtn" class="detail-close-btn">กลับไปดูแพ็กเกจทั้งหมด</button>
+            <div id="detailContent" class="detail-content">
+            </div>
+            <div class="detail-map">
+                <h3>แผนที่ทริป</h3>
+                <iframe id="detailMapFrame" class="detail-map-frame" frameborder="0" allowfullscreen></iframe>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
